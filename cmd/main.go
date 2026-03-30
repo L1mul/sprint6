@@ -1,5 +1,17 @@
 package main
 
-func main() {
+import (
+	"log"
+	"os"
 
+	"github.com/Yandex-Practicum/go1fl-sprint6-final/server"
+)
+
+func main() {
+	logger := log.New(os.Stdout, "", log.LstdFlags)
+	srv := server.NewServer(logger)
+
+	if err := srv.ListenAndServe(); err != nil {
+		logger.Fatal(err)
+	}
 }
